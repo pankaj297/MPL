@@ -160,7 +160,7 @@ export const TotalSoldOutPlayers = () => {
           </thead>
           <tbody>
             {soldOutPlayers.map((player, index) => {
-              const isRetain = index < 12;
+              const isRetain = index < 7;
               const statusText = isRetain ? "Retain" : "Sold";
               const statusClass = isRetain
                 ? styles.statusRetain

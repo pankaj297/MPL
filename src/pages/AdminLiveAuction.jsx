@@ -11,7 +11,7 @@ const socket = io("https://mpl-backend-5gc6.onrender.com/", {
 
 const INITIAL_PURSE = 6000;
 const BASE_PRICE = 200;
-const MIN_PLAYERS = 12;
+const MIN_PLAYERS = 13;
 
 const TEAM_NAMES = [
   "Vishwanath warriors",

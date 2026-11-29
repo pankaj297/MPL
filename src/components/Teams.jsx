@@ -3,7 +3,7 @@ import styles from "./design/Teams.module.css"; // Importing the CSS Module
 
 const TOTAL_PURSE = 6000;
 const BASE_PRICE = 200;
-const TARGET_PLAYERS = 12;
+const TARGET_PLAYERS = 13;
 // Set to 1 and 1000 only if retained player is NOT already inside /getfinalisedbiddings
 const RETAINED_PLAYERS_COUNT = 0;
 const RETAINED_COST = 0;
