@@ -52,7 +52,7 @@ export const TopSoldOut = () => {
           const processedPlayers = response.data
             .filter((player) => player.currentBid && player.currentBid > 0)
             .sort((a, b) => b.currentBid - a.currentBid)
-            .slice(0, 6)
+            .slice(0, 104)
             .map((player, index) => ({
               id: player._id || `player-${index}`,
               name: player.name || "Unknown Player",
