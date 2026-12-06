@@ -4,209 +4,424 @@
 
 .schedulePage {
   min-height: 100vh;
-  padding: 6rem 1.5rem 3rem;
+  padding: clamp(5rem, 8vw, 6.5rem) clamp(1rem, 3vw, 2rem) 4rem;
   display: flex;
   justify-content: center;
-  background: radial-gradient(circle at top, #1d4ed8, #020617 55%);
-  font-family: "Roboto", system-ui, -apple-system, BlinkMacSystemFont,
+  background:
+    radial-gradient(circle at 50% -10%, rgba(37, 99, 235, 0.38), transparent 58%),
+    radial-gradient(circle at 85% 25%, rgba(16, 185, 129, 0.12), transparent 50%),
+    #020617;
+  font-family: "Inter", "Roboto", system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", sans-serif;
-  color: #e5e7eb;
+  color: #f8fafc;
 }
 
 .scheduleContainer {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1160px;
 }
 
-/* Header row (title + print button) */
+/* ============================= */
+/* HEADER & PRINT BUTTON         */
+/* ============================= */
+
 .headerRow {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1.25rem;
   flex-wrap: wrap;
+  margin-bottom: 1.75rem;
 }
 
-/* Heading */
+.kicker {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #60a5fa;
+  margin-bottom: 0.4rem;
+}
 
 .heading {
-  font-size: 2.1rem;
-  margin-bottom: 0.5rem;
+  font-size: clamp(1.55rem, 3.5vw, 2.35rem);
+  margin: 0;
   font-weight: 800;
-  text-align: left;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #f9fafb;
-  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.7);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
 }
-
-/* Small text below heading (unused but kept) */
-
-.subheading {
-  margin: 0 0 1.8rem 0;
-  font-size: 0.9rem;
-  color: #d1d5db;
-  text-align: left;
-  opacity: 0.9;
-}
-
-/* Print button */
 
 .printButton {
-  border: none;
+  border: 1px solid rgba(255, 255, 255, 0.2);
   outline: none;
   cursor: pointer;
-  margin-bottom: 1rem;
-  padding: 0.5rem 1.4rem;
+  padding: 0.65rem 1.35rem;
   border-radius: 999px;
   font-size: 0.9rem;
-  font-weight: 600;
-  color: black;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+  font-weight: 700;
+  color: #020617;
+  background: linear-gradient(135deg, #facc15, #eab308);
+  box-shadow: 0 8px 20px rgba(234, 179, 8, 0.25);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
   white-space: nowrap;
+}
+
+.printButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(234, 179, 8, 0.35);
+  filter: brightness(1.04);
 }
 
 .printButton:active {
   transform: translateY(0);
-  box-shadow: 0 5px 14px rgba(22, 163, 74, 0.55);
-  opacity: 0.9;
 }
 
 /* ============================= */
-/* MATCH GRID                    */
+/* GROUP A & GROUP B CARDS        */
+/* ============================= */
+
+.groupsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.groupCard {
+  background: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 16px;
+  padding: 1.15rem 1.25rem;
+}
+
+.groupCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.groupCardTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #38bdf8;
+}
+
+.groupCard:last-child .groupCardTitle {
+  color: #c084fc;
+}
+
+.groupCardMeta {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  font-weight: 700;
+}
+
+.groupTeamRows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.groupTeamBtn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.18s ease, border-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.groupTeamBtn:hover {
+  background: rgba(37, 99, 235, 0.24);
+  border-color: rgba(96, 165, 250, 0.7);
+  transform: translateX(3px);
+}
+
+.groupTeamLeft {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.seedBadge {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.18rem 0.48rem;
+  border-radius: 6px;
+  background: rgba(148, 163, 184, 0.2);
+  color: #e2e8f0;
+  letter-spacing: 0.04em;
+}
+
+.groupTeamName {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gamesPill {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.14);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.groupTeamBtn:hover .gamesPill {
+  background: rgba(34, 197, 94, 0.28);
+  color: #86efac;
+}
+
+/* ============================= */
+/* FILTER TABS                   */
+/* ============================= */
+
+.filterBar {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.filterTab {
+  padding: 0.5rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: rgba(15, 23, 42, 0.7);
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filterTab:hover {
+  border-color: rgba(96, 165, 250, 0.7);
+  color: #ffffff;
+}
+
+.filterTabActive {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+}
+
+/* ============================= */
+/* MATCH GRID & CARDS            */
 /* ============================= */
 
 .matchesGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.6rem;
+  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.5rem);
 }
-
-/* ============================= */
-/* MATCH CARD                    */
-/* ============================= */
 
 .matchCard {
   position: relative;
-  background: radial-gradient(circle at top left, #1f2937, #020617);
+  background: radial-gradient(circle at top left, #1e293b, #020617);
   border-radius: 18px;
-  padding: 1.4rem 1.3rem 1.1rem;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.7);
-  border: 1px solid rgba(148, 163, 184, 0.5);
+  padding: 1.25rem 1.2rem 1rem;
+  box-shadow: 0 16px 36px rgba(2, 6, 23, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.28);
   overflow: hidden;
-
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-
-  transition: transform 0.25s ease, box-shadow 0.25s ease,
-    border-color 0.25s ease;
-}
-
-/* hover effect highlight */
-
-.matchCard::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle at top,
-    rgba(59, 130, 246, 0.25),
-    transparent 60%
-  );
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  pointer-events: none;
+  justify-content: space-between;
+  gap: 0.85rem;
+  transition: transform 0.22s ease, box-shadow 0.22s ease,
+    border-color 0.22s ease;
 }
 
 .matchCard:hover {
   transform: translateY(-4px);
-  box-shadow: 0 22px 55px rgba(15, 23, 42, 0.95);
-  border-color: rgba(96, 165, 250, 0.9);
+  box-shadow: 0 22px 48px rgba(2, 6, 23, 0.92);
+  border-color: rgba(96, 165, 250, 0.8);
 }
-
-.matchCard:hover::before {
-  opacity: 1;
-}
-
-/* ============================= */
-/* TOP INFO (DAY / MATCH NUMBER) */
-/* ============================= */
 
 .matchInfoTop {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 0.2rem;
+  gap: 0.5rem;
 }
 
-.dayBadge {
-  padding: 4px 10px;
+.badgeGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.stageBadge {
+  padding: 3px 9px;
   border-radius: 999px;
-  background: rgba(34, 197, 94, 0.12);
-  color: #4ade80;
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
+.badgeGroupA {
+  background: rgba(56, 189, 248, 0.16);
+  color: #38bdf8;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.badgeGroupB {
+  background: rgba(168, 85, 247, 0.18);
+  color: #c084fc;
+  border: 1px solid rgba(192, 132, 252, 0.35);
+}
+
+.badgeCross {
+  background: rgba(249, 115, 22, 0.18);
+  color: #fb923c;
+  border: 1px solid rgba(251, 146, 60, 0.38);
+}
+
+.badgeKnockout {
+  background: rgba(250, 204, 21, 0.16);
+  color: #facc15;
+  border: 1px solid rgba(250, 204, 21, 0.38);
+}
+
+.dayBadge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(34, 197, 94, 0.14);
+  color: #4ade80;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .matchNumber {
-  font-size: 0.9rem;
-  color: #c7d2fe;
-  opacity: 0.9;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #94a3b8;
 }
 
 /* ============================= */
-/* TEAMS ROW                     */
+/* TEAMS & AVATARS               */
 /* ============================= */
 
 .teamsRow {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
-.team {
+.teamClickArea {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 0.4rem 0.25rem;
+  color: inherit;
+  cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
+  min-width: 0;
+  transition: background 0.18s ease, border-color 0.18s ease;
 }
 
-.teamLogo {
-  width: 70px;
-  height: 70px;
+.teamClickArea:hover {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(96, 165, 250, 0.45);
+}
+
+.teamLogo,
+.fallbackAvatar {
+  width: clamp(54px, 7vw, 68px);
+  height: clamp(54px, 7vw, 68px);
   border-radius: 50%;
-  border: 2px solid rgba(248, 250, 252, 0.85);
-  object-fit: cover;
-  background: #020617;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  flex-shrink: 0;
   transition: transform 0.25s ease;
 }
 
-.matchCard:hover .teamLogo {
+.teamLogo {
+  border: 2px solid rgba(248, 250, 252, 0.85);
+  object-fit: cover;
+  background: #0f172a;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.55);
+}
+
+.teamClickArea:hover .teamLogo {
   transform: translateY(-2px);
 }
 
-.teamName {
-  font-size: 0.98rem;
-  font-weight: 600;
-  text-align: center;
-  color: #e5e7eb;
+.fallbackAvatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  border: 2px solid rgba(147, 197, 253, 0.7);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
 }
 
-/* VS */
+.logoSm,
+.fallbackSm {
+  width: 28px;
+  height: 28px;
+  font-size: 0.7rem;
+  border-width: 1.5px;
+}
+
+.teamName {
+  font-size: clamp(0.86rem, 1.8vw, 0.98rem);
+  font-weight: 700;
+  text-align: center;
+  color: #f1f5f9;
+  line-height: 1.25;
+  word-break: break-word;
+}
 
 .vsWrapper {
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .vs {
-  font-size: 1.3rem;
-  font-weight: 800;
-  letter-spacing: 0.18em;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  font-weight: 900;
+  letter-spacing: 0.14em;
   color: #facc15;
 }
 
@@ -215,211 +430,541 @@
 /* ============================= */
 
 .dateRow {
-  margin-top: 0.5rem;
-  padding-top: 0.6rem;
-  border-top: 1px dashed rgba(148, 163, 184, 0.5);
-
+  padding-top: 0.55rem;
+  border-top: 1px dashed rgba(148, 163, 184, 0.35);
   display: flex;
   justify-content: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   align-items: baseline;
 }
 
 .dateLabel {
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
-  color: rgba(148, 163, 184, 0.95);
+  letter-spacing: 0.14em;
+  color: #94a3b8;
 }
 
 .dateValue {
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: 0.95rem;
+  font-weight: 700;
   color: #a5b4fc;
 }
 
 /* ============================= */
-/* PRINT TABLE (for printing)    */
+/* TEAM SCHEDULE POP-UP MODAL    */
 /* ============================= */
 
-.printTable {
-  display: none; /* will be shown only in @media print */
-  margin-top: 1.5rem;
-  width: 100%;
-  border-collapse: collapse;
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(2, 6, 23, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(0.75rem, 2.5vw, 1.5rem);
+  animation: fadeInBackdrop 0.2s ease-out;
 }
 
-.printVs {
+@keyframes fadeInBackdrop {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modalCard {
+  width: 100%;
+  max-width: 680px;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(165deg, #1e293b 0%, #0f172a 60%, #020617 100%);
+  border: 1px solid rgba(96, 165, 250, 0.38);
+  border-radius: 22px;
+  box-shadow:
+    0 25px 70px rgba(0, 0, 0, 0.9),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  overflow: hidden;
+  animation: popUpCard 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes popUpCard {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modalHeader {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.2rem 1.4rem;
+  background: rgba(15, 23, 42, 0.95);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.modalTeamIdentity {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.modalGroupBadge {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #38bdf8;
+  margin-bottom: 0.2rem;
+}
+
+.modalTitle {
+  margin: 0;
+  font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.modalActions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.teamPrintBtn {
+  border: none;
+  cursor: pointer;
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #020617;
+  background: linear-gradient(135deg, #facc15, #eab308);
+  box-shadow: 0 6px 16px rgba(234, 179, 8, 0.25);
+  transition: transform 0.15s ease, filter 0.15s ease;
+  white-space: nowrap;
+}
+
+.teamPrintBtn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+.closeModalBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: rgba(30, 41, 59, 0.9);
+  color: #f8fafc;
+  font-size: 1rem;
   font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s ease, border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.closeModalBtn:hover {
+  background: rgba(239, 68, 68, 0.28);
+  border-color: #f87171;
+  transform: rotate(90deg);
+}
+
+.teamMatchesList {
+  padding: 1.15rem 1.4rem 1.4rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Custom subtle scrollbar inside pop-up */
+.teamMatchesList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.teamMatchesList::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.teamMatchesList::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 999px;
+}
+
+.teamMatchItem {
+  background: rgba(2, 6, 23, 0.62);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-left: 3px solid #38bdf8;
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.teamMatchItem:hover {
+  background: rgba(15, 23, 42, 0.85);
+  border-color: rgba(96, 165, 250, 0.5);
+}
+
+.teamMatchMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+}
+
+.teamMatchIndex {
+  font-weight: 800;
+  color: #4ade80;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.teamMatchStage {
+  color: #cbd5e1;
+  font-weight: 600;
+}
+
+.teamMatchVsRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.currentTeamHighlight {
+  font-weight: 800;
+  color: #ffffff;
+  font-size: 0.94rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.miniVs {
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: #facc15;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.35);
   text-align: center;
 }
 
+.opponentLink {
+  justify-self: end;
+  max-width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(30, 41, 59, 0.88);
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 999px;
+  padding: 0.28rem 0.75rem 0.28rem 0.32rem;
+  color: #f1f5f9;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+  min-width: 0;
+}
+
+.opponentLink span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.opponentLink:hover {
+  background: rgba(37, 99, 235, 0.3);
+  border-color: #60a5fa;
+}
+
+/* Hidden on screen */
+.printSheet,
+.teamPrintSheet {
+  display: none;
+}
+
 /* ============================= */
-/* RESPONSIVE                    */
+/* RESPONSIVE BREAKPOINTS        */
 /* ============================= */
 
 @media (max-width: 768px) {
   .schedulePage {
     padding-top: 5.5rem;
   }
+}
 
-  .heading {
-    font-size: 1.8rem;
+@media (max-width: 600px) {
+  .schedulePage {
+    padding-top: 5.25rem;
   }
 
-  .teamLogo {
-    width: 64px;
-    height: 64px;
+  .groupsGrid,
+  .matchesGrid {
+    grid-template-columns: 1fr;
   }
 
-  .teamName {
-    font-size: 0.95rem;
+  .printButton {
+    width: 100%;
+    text-align: center;
   }
 
-  .subheading {
-    font-size: 0.85rem;
+  .modalHeader {
+    padding: 1rem;
+  }
+
+  .modalActions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .teamPrintBtn {
+    flex: 1;
+    text-align: center;
+  }
+
+  .teamMatchesList {
+    padding: 0.9rem 1rem 1.1rem;
+  }
+
+  .teamMatchVsRow {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 0.45rem;
+  }
+
+  .opponentLink {
+    justify-self: start;
   }
 }
 
 @media (max-width: 480px) {
-  .heading {
-    font-size: 1.6rem;
-    letter-spacing: 0.08em;
-  }
-
   .matchCard {
-    padding: 1.2rem 1rem 1rem;
-  }
-
-  .vs {
-    font-size: 1.15rem;
+    padding: 1.15rem 1rem 0.95rem;
   }
 
   .dateValue {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
   }
 }
 
 /* ============================= */
-/* PRINT STYLES                  */
+/* PRINT / PDF STYLES (A4)       */
 /* ============================= */
 
 @media print {
-  body {
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-    background: #ffffff;
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
-  .schedulePage {
-    padding: 0;
-    background: #ffffff;
-  }
-
-  .scheduleContainer {
-    max-width: none;
-    width: 100%;
-    padding: 10mm;
-  }
-
-  /* Hide footer in print */
-  footer {
-    display: none !important;
-  }
-
-  /* Hide button & card layout when printing */
+  header,
+  nav,
+  footer,
+  [class*="navbar"],
+  [class*="Navbar"],
+  [class*="topBar"],
+  [class*="topbar"],
+  [class*="siteHeader"],
+  [class*="SiteHeader"],
+  .headerRow,
+  .groupsGrid,
+  .filterBar,
+  .matchesGrid,
+  .modalBackdrop,
   .printButton {
     display: none !important;
   }
 
-  .matchesGrid {
-    display: none !important;
-  }
-  .printHeader {
-    display: none !important;
-  }
-
-
-  /* Heading / subheading for print */
-  .heading {
-    text-align: center;
-    font-size: 18pt;
-    color: #111827;
-    text-shadow: none;
-    margin-bottom: 4mm;
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    font-family: "Inter", "Roboto", system-ui, -apple-system, sans-serif !important;
   }
 
-  .subheading {
-    text-align: center;
-    font-size: 10pt;
-    color: #4b5563;
-    margin-bottom: 6mm;
+  .schedulePage {
+    min-height: auto !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    display: block !important;
   }
 
-  /* Show printable table */
-  .printTable {
-    display: table;
+  .scheduleContainer {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Default print mode: show full schedule, hide team print sheet */
+  .printSheet {
+    display: block !important;
     width: 100%;
-    border-collapse: collapse;
-    font-size: 10pt;
-    color: #111827;
+  }
+
+  .teamPrintSheet {
+    display: none !important;
+  }
+
+  /* Team print mode: show only selected team's sheet */
+  .printingTeamOnly .printSheet {
+    display: none !important;
+  }
+
+  .printingTeamOnly .teamPrintSheet {
+    display: block !important;
+    width: 100%;
+  }
+
+  .printBanner {
+    text-align: center;
+    padding: 0 0 10px 0;
+    margin-bottom: 12px;
+    border-bottom: 2.5px solid #1e3a8a;
+  }
+
+  .printBanner h2 {
+    margin: 0 0 3px 0;
+    font-size: 16.5pt;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #0f172a;
+  }
+
+  .printBanner p {
+    margin: 0;
+    font-size: 9pt;
+    font-weight: 500;
+    color: #475569;
+  }
+
+  .printGroupsGrid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .printGroupCard {
+    border: 1px solid #cbd5e1;
+    border-top: 3px solid #1e3a8a;
+    border-radius: 6px;
+    padding: 8px 12px;
+    background: #f8fafc !important;
+  }
+
+  .printGroupCard:last-child {
+    border-top-color: #6d28d9;
+  }
+
+  .printGroupCard h3 {
+    margin: 0 0 5px 0;
+    font-size: 9.5pt;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #1e3a8a;
+  }
+
+  .printGroupCard:last-child h3 {
+    color: #6d28d9;
+  }
+
+  .printGroupCard ul {
+    margin: 0;
+    padding-left: 16px;
+    font-size: 8.6pt;
+    line-height: 1.5;
+    color: #1e293b;
+  }
+
+  .printTable {
+    display: table !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 8.8pt;
+    color: #0f172a;
   }
 
   .printTable thead {
-    background: #111827;
-    color: #ffffff;
+    display: table-header-group !important;
   }
 
-  .printTable th,
-  .printTable td {
-    border: 0.3pt solid #d1d5db;
-    padding: 3px 6px;
-  }
-
-  .printTable th {
+  .printTable thead th {
+    background: #1e293b !important;
+    color: #ffffff !important;
+    padding: 6px 8px;
+    font-size: 8.5pt;
     font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
     text-align: left;
+    border: 1px solid #1e293b;
   }
 
-  /* Column sizing */
-  .printTable th:nth-child(1),
-  .printTable td:nth-child(1) {
-    width: 10%;
-    text-align: center;
-  }
-  .printTable th:nth-child(2),
-  .printTable td:nth-child(2) {
-    width: 16%;
-    text-align: center;
-  }
-  .printTable th:nth-child(3),
-  .printTable td:nth-child(3) {
-    width: 10%;
-    text-align: center;
-  }
-  .printTable th:nth-child(4),
-  .printTable td:nth-child(4),
-  .printTable th:nth-child(6),
-  .printTable td:nth-child(6) {
-    width: 28%;
-  }
-  .printTable th:nth-child(5),
-  .printTable td:nth-child(5) {
-    width: 8%;
-    text-align: center;
+  .printTable tbody tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
   }
 
-  /* Zebra rows */
+  .printTable tbody td {
+    padding: 5.5px 8px;
+    border: 1px solid #cbd5e1;
+    vertical-align: middle;
+  }
+
   .printTable tbody tr:nth-child(odd) {
-    background: #f9fafb;
+    background: #ffffff !important;
   }
 
   .printTable tbody tr:nth-child(even) {
-    background: #eef2ff;
+    background: #f8fafc !important;
+  }
+
+  .printVs {
+    font-weight: 800;
+    color: #b45309 !important;
+    text-align: center !important;
   }
 
   @page {
     size: A4 portrait;
-    margin: 10mm;
+    margin: 10mm 10mm 12mm 10mm;
   }
 }
